@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-green-50">
@@ -25,13 +27,19 @@ export default function Home() {
         </p>
 
         <div className="mt-10 flex gap-4">
-          <button className="rounded-full bg-green-700 px-7 py-3 text-sm font-semibold text-white transition hover:bg-green-800">
+          <Link
+            href="/login"
+            className="rounded-full bg-green-700 px-7 py-3 text-sm font-semibold text-white transition hover:bg-green-800"
+          >
             로그인
-          </button>
+          </Link>
 
-          <button className="rounded-full border border-green-700 px-7 py-3 text-sm font-semibold text-green-700 transition hover:bg-green-100">
+          <Link
+            href="/signup"
+            className="rounded-full border border-green-700 px-7 py-3 text-sm font-semibold text-green-700 transition hover:bg-green-100"
+          >
             회원가입
-          </button>
+          </Link>
         </div>
       </section>
     </main>
