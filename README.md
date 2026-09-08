@@ -49,12 +49,13 @@
 
 | 상태 | 설명 |
 | --- | --- |
+| `unverified` | 교사 인증 신청 전 |
 | `pending` | 교사 인증 대기 |
 | `approved` | 교사 인증 완료 |
 | `rejected` | 교사 인증 거절 |
 
-인증 자료는 Private Storage에 저장하고,
-인증 완료 후 불필요한 원본 서류를 장기간 보관하지 않는 방향으로 설계합니다.
+인증 자료는 Private Storage에 저장합니다.
+인증 과정에서 주민등록번호 등 불필요한 개인정보는 가린 상태로 제출하도록 안내하며, 인증 완료 후 원본 서류를 장기간 보관하지 않는 방향으로 설계합니다.
 
 ---
 
@@ -130,13 +131,41 @@ yugyo-forest/
 - [ ] 커뮤니티
 - [ ] 마이페이지
 - [ ] 관리자 페이지
-- [ ] vercel 배포
+- [ ] Vercel 배포
 
 ---
 
 ## 🌱 Project Status
-현재 **MVP 개발 중**입니다.  
-현재 단계 :   
-회원가입 → 이메일 인증 → Supabase Auth 사용자 생성  
-다음 단계 :  
-데이터베이스 및 교사 인증 설계
+
+현재 **MVP 개발 중**입니다.
+
+### 현재까지 완료
+
+```text
+Next.js 프로젝트 생성
+↓
+GitHub Repository 연결
+↓
+Supabase 연결
+↓
+회원가입 UI
+↓
+Supabase Auth 회원가입
+↓
+이메일 인증
+↓
+Supabase Auth 사용자 생성 확인
+```
+
+### 현재 작업 단계
+
+**데이터베이스 및 교사 인증 구조 설계**
+
+### 다음 작업
+
+1. `profiles` 테이블 설계
+2. `auth.users`와 `profiles` 연결
+3. 교사 인증 정책 확정
+4. `teacher_verifications` 테이블 설계
+5. 인증 서류를 위한 Private Storage 설계
+6. 로그인 기능 구현

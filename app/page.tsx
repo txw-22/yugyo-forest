@@ -9,7 +9,7 @@ export default function Home() {
         </p>
 
         <h1 className="text-5xl font-bold tracking-tight text-green-950 sm:text-6xl">
-          🌿 유교숲
+          🌿유교숲
         </h1>
 
         <p className="mt-6 max-w-xl text-lg leading-8 text-green-900/70">
