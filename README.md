@@ -116,10 +116,10 @@ yugyo-forest/
 - [X] Supabase 프로젝트 연결
 - [X] Supabase Auth 회원가입
 - [X] 이메일 인증
+- [X] profiles 테이블
 
 ### 개발 예정
 - [ ] 로그인 기능
-- [ ] profiles 테이블
 - [ ] 교사 인증
 - [ ] 인증 서류 업로드
 - [ ] 관리자 인증 승인 / 거절
@@ -155,6 +155,18 @@ Supabase Auth 회원가입
 이메일 인증
 ↓
 Supabase Auth 사용자 생성 확인
+↓
+Supabase signInWithPassword 연결
+↓
+로그인 성공
+↓
+세션 성공
+↓
+현재 사용자 가져오기
+↓
+profiles 조회
+↓
+RLS 실제 동작 확인
 ```
 
 ### 현재 작업 단계
