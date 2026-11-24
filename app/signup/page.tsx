@@ -20,9 +20,11 @@ export default function SignupPage() {
 
         setMessage("");
         setIsLoading(true);
-/*
-`email`과 `password`는 supabase auth 계정 정보로 들어가고, `name`, `organization`은 일단 Auth의 user metadata에 같이 저장됨.
-*/
+
+        /*
+          email과 password는 Supabase Auth 계정 정보로 저장
+          name과 organization은 user metadata에 저장
+        */
         const { error } = await supabase.auth.signUp({
             email,
             password,
@@ -43,16 +45,19 @@ export default function SignupPage() {
         setMessage(
             "회원가입이 완료되었습니다. 이메일 인증 메일을 확인해주세요."
         );
+
         setIsLoading(false);
     }
 
     return (
-        <main className="flex min-h-screen items-center justify-center bg-green-50 px-6 py-12">
-            <section className="w-full max-w-md rounded-3xl bg-white p-8 shadow-sm">
+        <main className="flex min-h-screen items-center justify-center bg-background px-6 py-12">
+            <section className="forest-card w-full max-w-md p-8 shadow-sm">
                 <div className="text-center">
-                    <h1 className="text-3xl font-bold text-green-950">🌿 유교숲</h1>
+                    <h1 className="text-3xl font-bold text-primary-dark">
+                        🌿 유교숲
+                    </h1>
 
-                    <p className="mt-2 text-sm text-gray-500">
+                    <p className="mt-2 text-sm text-muted">
                         유치원 선생님들의 숲에 함께해주세요.
                     </p>
                 </div>
@@ -61,7 +66,7 @@ export default function SignupPage() {
                     <div>
                         <label
                             htmlFor="name"
-                            className="mb-2 block text-sm font-medium text-gray-700"
+                            className="mb-2 block text-sm font-medium text-foreground"
                         >
                             이름
                         </label>
@@ -73,14 +78,14 @@ export default function SignupPage() {
                             onChange={(event) => setName(event.target.value)}
                             placeholder="이름을 입력해주세요"
                             required
-                            className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition focus:border-green-600"
+                            className="w-full rounded-xl border border-border px-4 py-3 outline-none transition focus:border-primary"
                         />
                     </div>
 
                     <div>
                         <label
                             htmlFor="email"
-                            className="mb-2 block text-sm font-medium text-gray-700"
+                            className="mb-2 block text-sm font-medium text-foreground"
                         >
                             이메일
                         </label>
@@ -92,14 +97,14 @@ export default function SignupPage() {
                             onChange={(event) => setEmail(event.target.value)}
                             placeholder="teacher@example.com"
                             required
-                            className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition focus:border-green-600"
+                            className="w-full rounded-xl border border-border px-4 py-3 outline-none transition focus:border-primary"
                         />
                     </div>
 
                     <div>
                         <label
                             htmlFor="password"
-                            className="mb-2 block text-sm font-medium text-gray-700"
+                            className="mb-2 block text-sm font-medium text-foreground"
                         >
                             비밀번호
                         </label>
@@ -112,14 +117,14 @@ export default function SignupPage() {
                             placeholder="비밀번호를 입력해주세요"
                             minLength={6}
                             required
-                            className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition focus:border-green-600"
+                            className="w-full rounded-xl border border-border px-4 py-3 outline-none transition focus:border-primary"
                         />
                     </div>
 
                     <div>
                         <label
                             htmlFor="organization"
-                            className="mb-2 block text-sm font-medium text-gray-700"
+                            className="mb-2 block text-sm font-medium text-foreground"
                         >
                             소속 기관
                         </label>
@@ -131,28 +136,30 @@ export default function SignupPage() {
                             onChange={(event) => setOrganization(event.target.value)}
                             placeholder="유치원 또는 기관명을 입력해주세요"
                             required
-                            className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition focus:border-green-600"
+                            className="w-full rounded-xl border border-border px-4 py-3 outline-none transition focus:border-primary"
                         />
                     </div>
 
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="w-full rounded-xl bg-green-700 py-3 font-semibold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         {isLoading ? "가입 중..." : "회원가입"}
                     </button>
                 </form>
 
                 {message && (
-                    <p className="mt-4 text-center text-sm text-gray-600">{message}</p>
+                    <p className="mt-4 text-center text-sm text-muted">
+                        {message}
+                    </p>
                 )}
 
-                <p className="mt-6 text-center text-sm text-gray-500">
+                <p className="mt-6 text-center text-sm text-muted">
                     이미 회원이신가요?{" "}
                     <Link
                         href="/login"
-                        className="font-semibold text-green-700 hover:text-green-800"
+                        className="font-semibold text-primary hover:text-primary-dark"
                     >
                         로그인
                     </Link>
